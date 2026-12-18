@@ -3,7 +3,7 @@ const chat = async() => {
         const response = await fetch(`${process.env.HOST}/chat`, {
             method: 'POST',
             body: JSON.stringify({
-                model: 'qwen3.5:4b',
+                model: process.env.MODEL,
                 messages: [
                     {
                         role: 'user',
