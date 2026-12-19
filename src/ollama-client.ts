@@ -1,4 +1,4 @@
-import type { LLMClient, LLMRequestMessage, LLMResponseMessage } from "../types/llm.js"
+import type { LLMClient, LLMRequestMessage, LLMResponseMessage } from './llm.js' 
 
 export class OllamaClient implements LLMClient {
     server: string

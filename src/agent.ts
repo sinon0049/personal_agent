@@ -1,4 +1,4 @@
-import type { LLMClient, LLMRequestMessage } from "../types/llm.js";
+import type { LLMClient, LLMRequestMessage } from "./llm.js";
 
 export class Agent {
     client: LLMClient

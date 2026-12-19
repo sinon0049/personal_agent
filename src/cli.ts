@@ -1,5 +1,5 @@
 import readline from 'node:readline/promises'
-import { Agent } from '../agent/agent.js';
+import { Agent } from './agent.js';
 
 const rl = readline.createInterface({
     input: process.stdin,
