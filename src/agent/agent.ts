@@ -9,17 +9,22 @@ export class Agent {
         this.messages = []
     }
 
-    async run(question: string): Promise<string> {
-        const { messages } = this
-        messages.push({
-            role: 'user',
-            content: question
-        })
-        const answer = await this.client.chat(messages)
-        messages.push({
-            role: answer.role,
-            content: answer.content
-        })
-        return answer.content
+    async run(question: string) {
+        const { messages, client } = this
+        try {
+            messages.push({
+                role: 'user',
+                content: question
+            })
+            const answer = await client.chat(messages)
+            messages.push({
+                role: answer.role,
+                content: answer.content
+            })
+            return answer.content
+        } catch (error) {
+            messages.pop()
+            throw error
+        }
     }
 }

@@ -8,8 +8,18 @@ const rl = readline.createInterface({
 
 export const startCli = async (agent: Agent) => {
     while(true) {
-        const prompt = await rl.question('Ask something...\nYou > ')
-        const answer = await agent.run(prompt)
-        console.log(answer)
+        try {
+            const prompt = await rl.question('Ask something...\nYou > ')
+
+            if(!prompt.trim().length) {
+                console.log('please type something')
+                continue
+            }
+
+            const answer = await agent.run(prompt)
+            console.log(answer)
+        } catch (error) {
+            console.log(error)
+        }  
     }
 };
