@@ -1,24 +1,8 @@
-const chat = async() => {
-    try {
-        const response = await fetch(`${process.env.HOST}/chat`, {
-            method: 'POST',
-            body: JSON.stringify({
-                model: 'qwen3.5:4b',
-                messages: [
-                    {
-                        role: 'user',
-                        content: 'who are you?'
-                    }
-                ],
-                stream: false
-            })
-        })
+import { startCli } from "./cli/interactive.js";
+import { Agent } from "../src/agent/agent.js"
+import { OllamaClient } from "./llm/ollama-client.js";
 
-        const data = await response.json()
-        console.log(data)
-    } catch (error) {
-        console.log(error)
-    }  
-}
+const client = new OllamaClient()
+const agent = new Agent(client)
 
-chat()
+startCli(agent)
